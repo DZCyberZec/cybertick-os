@@ -1,0 +1,15 @@
+# Mai in Git: dump, immagini, pacchetti, chiavi, log
+*.img
+*.zip
+*.apk
+*.apex
+*.win
+*.jks
+*.keystore
+*.pk8
+*.pem
+*.key
+logs/
+backups/
+.env
+.DS_Store
