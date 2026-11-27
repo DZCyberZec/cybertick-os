@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- ATTENZIONE: DIFETTOSO, NON USARE. extend-project senza path: omonimi sovrascritti. In correzione. -->
 <manifest>
   <remote name="html6405" fetch="https://github.com/html6405" />
 

@@ -10,7 +10,9 @@ Progetto di ROM Android personalizzata. Prima piattaforma: Samsung Galaxy Note I
 - [Roadmap a gate](ROADMAP.md)
 - [Compatibilità hardware della base](HARDWARE_COMPATIBILITY.md)
 - [Fonti upstream](UPSTREAM_SOURCES.md)
-- [Lock candidato dei sorgenti](manifests/candidate-n7100-19.1.xml): mai usato per un sync
+- [Lock candidato dei sorgenti](manifests/candidate-n7100-19.1.xml): **difettoso, non usarlo** (vedi sotto)
+
+> **Revisione indipendente G0: non superata.** Nel manifest candidato le voci `extend-project` senza `path`, con lo stesso nome progetto, si sovrascrivono: secondo il confronto con il manifest base, 25 checkout riceverebbero un commit diverso da quello indicato. Inoltre alcuni documenti contengono ancora affermazioni incoerenti (per esempio su STLport, chiuso in una sezione e aperto in un'altra). Le correzioni sono in corso. La roadmap dovrà anche anticipare la rimozione degli indebolimenti di sicurezza prima di qualunque installazione.
 
 ## Avvertenze
 
