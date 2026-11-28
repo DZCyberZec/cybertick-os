@@ -4,9 +4,9 @@ Verifica del 27 novembre 2026. Fonti primarie: repository del manutentore, Linea
 
 ## Revisione Claude — 27 novembre 2026 (prevale sul testo seguente se in contrasto)
 
-Lock **candidato**: [manifests/candidate-n7100-19.1.xml](manifests/candidate-n7100-19.1.xml) (ogni voce fissata per SHA; mai usato per un sync).
+Lock **candidato**: [manifests/candidate-n7100-19.1.xml](manifests/candidate-n7100-19.1.xml) (voci aggiunte o estese fissate per SHA; mai usato per un sync).
 
-- Manifest LineageOS al cutoff: `44eb475992ce82a86924de9991a3f1c9bd025274`, AOSP al tag `android-12.1.0_r22`.
+- Manifest LineageOS al cutoff: `44eb475992ce82a86924de9991a3f1c9bd025274`, da passare a `repo init -b`. La maggior parte dei checkout AOSP usa `android-12.1.0_r22`, non tutti; due seguono rami mobili.
 - Device `9a395be8…` e hardware `bb54b043…`: coincidono byte per byte con i file di configurazione confrontati (7 ciascuno). Il branch device risulta pubblicato dopo la build.
 - **STLport chiuso:** per n7100 non compila nulla; la libreria nella ROM arriva dai blob.
 - **Mancavano dall'inventario** i fork html6405 di build, soong, bionic, art, frameworks base/av/native, telephony, lineage_interfaces, adb, bt, libhidl, netd e vendor_lineage.
@@ -34,7 +34,7 @@ LineageOS/android : lineage-19.1 (manifest base, non lock della release HTML6405
     kernel/samsung/smdk4412                    html6405/android_kernel_samsung_smdk4412
     hardware/samsung                          fork HTML6405, candidato lineage-19.1-exynos4
       exynos4/hal + exynos/multimedia + exynos4/nfc
-    external/stlport                          revisione/remoto da risolvere
+    external/stlport                          LineageOS 66a8b10f…; non compila nulla per n7100
     vendor/samsung/n7100                      blob e makefile generati da verificare
     vendor/samsung/smdk4412-common-treble       blob e makefile generati da verificare
     vendor/lineage                            config piattaforma e servizi del ramo
@@ -53,10 +53,10 @@ LineageOS/android : lineage-19.1 (manifest base, non lock della release HTML6405
 | Common Exynos4412 | [html6405/android_device_samsung_smdk4412-common](https://github.com/html6405/android_device_samsung_smdk4412-common/tree/ee3bb13d8658f798f3313c4488be4e72c4bb81d5), pin `ee3bb13d8658f798f3313c4488be4e72c4bb81d5` sul ramo lineage-19.1 | Recuperati BoardCommonConfig, common.mk, proprietary-files e script estrazione. Contiene prebuilt e configurazioni legacy da censire individualmente |
 | Kernel | [html6405/android_kernel_samsung_smdk4412](https://github.com/html6405/android_kernel_samsung_smdk4412/commit/7bb1407896fd9bdfadd0414bc952adbc3174ad76), `7bb1407896fd9bdfadd0414bc952adbc3174ad76` | Collegamento forte: il boot originale contiene `3.0.101-HTML6405-g7bb1407896fd`; la short SHA risolve a questo commit. Non esclude patch locali/dirty tree non dichiarati |
 | Hardware Samsung | [html6405/android_hardware_samsung](https://github.com/html6405/android_hardware_samsung/tree/bb54b0435ad58535d2ea3dfa68398cda0e9f8e70), branch candidato lineage-19.1-exynos4, pin osservato `bb54b0435ad58535d2ea3dfa68398cda0e9f8e70` | Il common include hardware/samsung/exynos4x12.mk e percorsi HAL/OMX; il file del fork candidato risolve tali inclusioni. Non provata l'identità del ramo/commit usato nella release |
-| STLport | [LineageOS/android_external_stlport](https://github.com/LineageOS/android_external_stlport) | Dipendenza esplicita. La richiesta del ref lineage-19.1 ha restituito 422; non assegnare un ramo vecchio a caso. Remoto, pin e necessità delle patch restano aperti |
+| STLport | [LineageOS/android_external_stlport](https://github.com/LineageOS/android_external_stlport), `66a8b10f0d9836bb33ea0a1c32962619c7a9ee32` | **Chiuso**: contiene solo prebuilt per dispositivi Nexus; la `libstlport.so` della ROM viene dai blob |
 | Vendor device | [html6405/android_vendor_samsung](https://github.com/html6405/android_vendor_samsung), [proprietary_vendor_samsung](https://github.com/html6405/proprietary_vendor_samsung) | Repository candidati, non vendor lock. Il secondo espone anche lineage-19.0, non prova un set 19.1 corrispondente. Non copiare blob da un altro Note II |
 | Vendor common | [android_vendor_samsung_smdk4412-common](https://github.com/html6405/android_vendor_samsung_smdk4412-common), [proprietary_vendor_samsung_smdk4210](https://github.com/html6405/proprietary_vendor_samsung_smdk4210) | Al controllo espongono rispettivamente main e lineage-23.2; non sono automaticamente equivalenti al percorso common-treble della release 19.1 |
-| Config Lineage | [vendor/lineage ramo19.1](https://github.com/LineageOS/android_vendor_lineage/tree/lineage-19.1) e fork del manutentore da verificare | Prodotto eredita common_full_phone.mk. Eventuali modifiche del manutentore e pin completo non recuperati |
+| Config Lineage | [vendor/lineage ramo19.1](https://github.com/LineageOS/android_vendor_lineage/tree/lineage-19.1) e fork html6405 | Il fork esiste (include `HACK: disable ro.adb.secure`, che non verrà applicata). Il suo stato esatto al momento della build non è pubblicato nelle fonti trovate |
 | Recovery | [TWRP n7100 ufficiale](https://dl.twrp.me/n7100/twrp-3.7.0_9-0-n7100.img.html) | Immagine 3.7.0_9-0 verificata e funzionante. La versione/chiave della recovery non firma automaticamente gli APK del sistema |
 | Google Apps | [MindTheGapps 12.1 ARM](https://github.com/MindTheGapps/12.1.0-arm/releases/tag/MindTheGapps-12.1.0-arm-20231025_200802), [mapping Lineage](https://wiki.lineageos.org/gapps/) | Pacchetto installato e verificato, separato dal prodotto. Non dimostra certificazione o diritto di ridistribuire APK Google nella ROM CyberTick |
 
@@ -92,8 +92,8 @@ Licenze:
 
 ## Cosa manca per chiudere l'audit upstream
 
-1. Ottenere il manifest/patch della release o costruire e validare una nuova baseline sorgente con differenze dichiarate. Non contattare il manutentore o pubblicare richieste senza istruzione dell'utente.
-2. Risolvere STLport, fork hardware, eventuali altri progetti e toolchain fino a un lock transitivo completo; verificare ogni inclusione dei makefile.
+1. Gli input esatti della release non sono nelle fonti trovate: costruire e validare una baseline ricostruita con differenze dichiarate. Non contattare il manutentore o pubblicare richieste senza istruzione dell'utente.
+2. Completare toolchain e variabili d'ambiente; applicare le serie html6405 registrando conflitti; verificare ogni inclusione dei makefile.
 3. Riparare la procedura di estrazione in modo documentato e generare il vendor inventory con hash/licenze; niente blob casuali o provenienti da EFS.
 4. Eseguire in un ambiente Linux adatto il primo build neutro, salvare manifest risolto e target-files, confrontare con baseline e ripetere la pipeline.
 5. Chiudere firma, termini di distribuzione e test hardware prima del candidato CyberTick installabile.
