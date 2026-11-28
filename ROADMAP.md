@@ -4,7 +4,7 @@ Un gate si chiude solo con test documentati e una revisione indipendente.
 
 | Gate | Contenuto | Stato |
 |---|---|---|
-| G0 | Analisi, strategia, roadmap | In revisione |
+| G0 | Analisi, strategia, roadmap | Revisione tecnica superata; strategia da approvare |
 | G1 | Collaudo della base di riferimento | Aperto |
 | G2 | Blocco degli input e inventario vendor | Da fare |
 | G3 | Moduli Boxy e Home | Da fare |

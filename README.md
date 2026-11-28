@@ -12,7 +12,7 @@ Progetto di ROM Android personalizzata. Prima piattaforma: Samsung Galaxy Note I
 - [Fonti upstream](UPSTREAM_SOURCES.md)
 - [Lock candidato dei sorgenti](manifests/candidate-n7100-19.1.xml), con [pin per percorso](manifests/lineage-pins-19.1.tsv): corretto, **mai usato per un sync o una build**
 
-> **Revisione indipendente G0: non ancora superata.** Il difetto del manifest precedente (`extend-project` senza `path`, 25 checkout con commit errato) risulta chiuso al secondo riesame. Quel riesame ha segnalato altri problemi, corretti e in attesa di nuova verifica. La base va fissata al commit, non al ramo: `repo init -u https://github.com/LineageOS/android.git -b 44eb475992ce82a86924de9991a3f1c9bd025274`. Due progetti della base seguono ancora rami mobili (`tools/repohooks` e un kernel `bluejay`) e vanno fissati o esclusi.
+> **G0 non ancora chiuso:** la revisione tecnica indipendente delle correzioni è superata; manca l'approvazione della strategia. Il difetto del manifest precedente (`extend-project` senza `path`, 25 checkout con commit errato) risulta chiuso al secondo riesame. Anche i problemi segnalati da quel riesame risultano chiusi al terzo. La base va fissata al commit, non al ramo: `repo init -u https://github.com/LineageOS/android.git -b 44eb475992ce82a86924de9991a3f1c9bd025274`. Due progetti della base seguono ancora rami mobili (`tools/repohooks` e un kernel `bluejay`) e vanno fissati o esclusi.
 
 ## Avvertenze
 
